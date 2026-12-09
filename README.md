@@ -10,14 +10,14 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 | 版本 | 说明 | 链接 |
 | --- | --- | --- |
-| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/qOhImaDQ6F |
-| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/kK1N9uBqVi |
+| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/kt5FlRbeKP |
+| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/VkNznx4jwB |
 | 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | 见下方“源码”说明 |
 
 安装包 SHA256（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 校验）：
 
 ```
-105797905AB7D7635E05BCB47000FBC26270354F7BE2C4A40E6A793750CC0D1F
+253FE60FB6B2F2E5808DF713A8FAB27D3030757079F04517A71BB7C55DF2E4BA
 ```
 
 > 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再弹确认框。
@@ -34,7 +34,7 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 ## 自更新协议
 
-客户端按顺序尝试以下地址，任一成功即用（每次请求带时间戳参数，绕过 CDN 缓存）：
+客户端按顺序尝试以下地址，任一成功即用（每次请求带时间戳参数，绕过 CDN 缓存）；若某份清单显示“已是最新”，会继续比对后续镜像，取版本号最高的结果，避免旧缓存造成漏更新：
 
 1. `https://gh-proxy.com/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
 2. `https://fastly.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
