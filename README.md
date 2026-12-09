@@ -2,7 +2,7 @@
 
 Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebView2 面板，运行期间按策略回收后台/闲置进程的工作集与待机缓存；退出即停，不装服务、不注入、不留系统级持久改动。
 
-- 当前版本：**v1.9.0**
+- 当前版本：**v1.9.2**
 - 适用系统：Windows 10 / 11 x64
 - 依赖：.NET Framework 4.8（Win10 1903+ 自带）、Microsoft Edge WebView2 Runtime（缺失时自动回退系统浏览器）
 
@@ -10,17 +10,17 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 | 版本 | 说明 | 链接 |
 | --- | --- | --- |
-| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/kt5FlRbeKP |
-| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/VkNznx4jwB |
-| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | https://aka.doubaocdn.com/s/a2gLKbxtDo |
+| 安装版 v1.9.2 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/aIU8LOJtS9 |
+| 绿色版 v1.9.2 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/PhjxIfmNkz |
+| 完整源码 v1.9.2 | src + wwwroot + installer + 构建脚本 | https://aka.doubaocdn.com/s/GcYayvCshU |
 
 安装包 SHA256（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 校验）：
 
 ```
-253FE60FB6B2F2E5808DF713A8FAB27D3030757079F04517A71BB7C55DF2E4BA
+319AA71B0EE536B9403CC81535F2668D0E25A228134E89177687644265CB5FFB
 ```
 
-> 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再弹确认框。
+> 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再确认。
 
 ## 功能
 
@@ -45,11 +45,11 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 ```json
 {
-  "version": "1.9.0",
+  "version": "1.9.2",
   "url": "安装包直链",
   "portableUrl": "绿色版 zip 直链",
   "sha256": "安装包 SHA256（有则强校验，不匹配直接丢弃）",
-  "size": 826368,
+  "size": 827392,
   "notes": "更新说明，显示在确认框里",
   "pageUrl": "下载页",
   "publishedAt": "2026-12-09",
@@ -63,7 +63,7 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 ```powershell
 # 1. 改版本号：src\Core\Models.cs、src\AssemblyInfo.cs、MemoryRecycler.csproj、build.ps1 默认值
-pwsh -File build.ps1 -Version 1.9.1
+pwsh -File build.ps1 -Version 1.9.3
 # 2. 上传 dist 里的 Setup.exe 与 portable.zip，拿到直链
 # 3. 改 version.json 的 version / url / portableUrl / sha256 / size
 # 4. 提交 version.json
@@ -74,7 +74,7 @@ pwsh -File build.ps1 -Version 1.9.1
 不需要 Visual Studio 或 .NET SDK，用 Windows 自带的 `csc.exe`：
 
 ```powershell
-pwsh -File build.ps1 -Version 1.9.0
+pwsh -File build.ps1 -Version 1.9.2
 ```
 
 产物写入 `dist\`：绿色版 zip、安装包 exe、源码 zip、`SHA256SUMS.txt`。
@@ -86,14 +86,14 @@ pwsh -File build.ps1 -Version 1.9.0
 
 ## 源码
 
-仓库内为项目说明、更新清单与发版文档；完整可编译工程打包在 `MemoryRecycler-source-1.9.0.zip`（含 src / wwwroot / installer / tools / build.ps1 与三个 WebView2 dll）：
+仓库内为项目说明、更新清单与发版文档；完整可编译工程打包在 `MemoryRecycler-source-1.9.2.zip`（含 src / wwwroot / installer / tools / build.ps1 与三个 WebView2 dll）：
 
-https://aka.doubaocdn.com/s/a2gLKbxtDo
+https://aka.doubaocdn.com/s/GcYayvCshU
 
 想把完整源码搬进仓库，解压后在本目录执行：
 
 ```powershell
-git init && git add . && git commit -m "v1.9.0"
+git init && git add . && git commit -m "v1.9.2"
 git remote add origin https://github.com/dedakes/MemoryRecycler.git
 git push -u origin main --force
 ```

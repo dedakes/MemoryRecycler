@@ -1,10 +1,10 @@
 {
-  "version": "1.9.0",
-  "url": "https://aka.doubaocdn.com/s/kt5FlRbeKP",
-  "portableUrl": "https://aka.doubaocdn.com/s/VkNznx4jwB",
-  "sha256": "253fe60fb6b2f2e5808df713a8fab27d3030757079f04517a71bb7c55df2e4ba",
-  "size": 826368,
-  "notes": "新增内置自更新：托盘与面板均可检查更新并一键升级；多镜像取最新版清单，更新包 SHA256 校验。",
+  "version": "1.9.2",
+  "url": "https://aka.doubaocdn.com/s/aIU8LOJtS9",
+  "portableUrl": "https://aka.doubaocdn.com/s/PhjxIfmNkz",
+  "sha256": "319aa71b0ee536b9403cc81535f2668d0e25a228134e89177687644265cb5ffb",
+  "size": 827392,
+  "notes": "1.9.1 新增：顶栏副标题提供 Github 直链，参考与致谢改为可折叠菜单。1.9.2 修复：参考与致谢下拉在窗口右侧被裁切。",
   "pageUrl": "https://github.com/dedakes/MemoryRecycler",
   "publishedAt": "2026-12-09",
   "mandatory": false
