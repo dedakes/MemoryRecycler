@@ -1,2 +1,105 @@
 # MemoryRecycler
-Windows 内存回收与后台守护工具：本地 Web 面板、自动守护、电竞专区与内置自更新（.NET Framework 4.8 + WinForms + WebView2）
+
+Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebView2 面板，运行期间按策略回收后台/闲置进程的工作集与待机缓存；退出即停，不装服务、不注入、不留系统级持久改动。
+
+- 当前版本：**v1.9.0**
+- 适用系统：Windows 10 / 11 x64
+- 依赖：.NET Framework 4.8（Win10 1903+ 自带）、Microsoft Edge WebView2 Runtime（缺失时自动回退系统浏览器）
+
+## 下载
+
+| 版本 | 说明 | 链接 |
+| --- | --- | --- |
+| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/4UYue3hOTG |
+| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/DFspVyEh9B |
+| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | 见本仓库 README 底部说明 |
+
+安装包 SHA256（与 `version.json` 中一致）：
+
+```
+BA87F0E6A9F41842F20B7A9E8B084D712CF67865DC4B72775241E68646454CD6
+```
+
+> 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需要点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再弹确认框。
+
+## 功能
+
+- **实时仪表盘**：物理内存 / 提交内存、可用容量、运行时长、管理员与特权状态。
+- **手动回收**：智能回收（后台工作集 + 低优先级待机列表）、仅后台工作集、低优先级待机缓存、全量待机缓存、刷新已修改页，以及一键全量清理（物理页合并 → 清空工作集 → 写回修改页 → 修剪文件缓存 → 清空待机列表）。不结束进程、不删用户文件。
+- **自动守护**：按占用阈值 / 可用内存阈值触发，带冷却时间与前台程序、活跃 CPU、白名单等多重跳过条件。
+- **进程内存页**：按工作集排序查看进程，支持单进程精简。
+- **电竞专区（巡航）**：进入游戏会话时临时保护启动器、加速器、通话/音频程序，并把闲置后台窗口挂起，退出即全部恢复。
+- **运行日志**：全部动作可追溯，日志落盘在程序目录或 `%LocalAppData%\MemoryRecycler`。
+- **内置自更新**：启动 15 秒后静默检查一次；托盘菜单「检查更新」与面板版本号下拉里的「检查更新」可手动触发，下载后自动静默升级并重启。
+
+## 自更新协议
+
+客户端按顺序请求下面两个地址，任一成功即用：
+
+1. `https://cdn.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
+2. `https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+
+清单格式：
+
+```json
+{
+  "version": "1.9.0",
+  "url": "安装包直链",
+  "portableUrl": "绿色版 zip 直链",
+  "sha256": "安装包 SHA256（有则强校验，不匹配直接丢弃）",
+  "size": 826368,
+  "notes": "更新说明，显示在确认框里",
+  "pageUrl": "下载页",
+  "publishedAt": "2026-12-09",
+  "mandatory": false
+}
+```
+
+升级策略：已安装版（注册表 `InstallLocation` 与本程序目录一致）调用安装包 `/S` 静默覆盖安装；绿色版下载 zip、解压到临时目录，由批处理脚本等待进程退出后就地覆盖文件并重新启动。
+
+## 发布新版本
+
+```powershell
+# 1. 改版本号：src\Core\Models.cs、src\AssemblyInfo.cs、MemoryRecycler.csproj、build.ps1 默认值
+pwsh -File build.ps1 -Version 1.9.1
+# 2. 上传 dist 里的 Setup.exe 与 portable.zip，拿到直链
+# 3. 改 version.json 的 version / url / portableUrl / sha256 / size
+# 4. 提交 version.json（jsDelivr 有分钟级缓存，必要时加 ?t= 强制刷新）
+```
+
+## 从源码构建
+
+不需要 Visual Studio 或 .NET SDK，用 Windows 自带的 `csc.exe` 即可：
+
+```powershell
+pwsh -File build.ps1 -Version 1.9.0
+```
+
+产物写入 `dist\`：绿色版 zip、安装包 exe、源码 zip、`SHA256SUMS.txt`。
+
+编译前需自备以下二进制（因体积原因未入库）：
+
+- `lib\webview2\` 下的 `Microsoft.Web.WebView2.Core.dll`、`Microsoft.Web.WebView2.WinForms.dll`、`WebView2Loader.dll`（来自 NuGet 包 `Microsoft.Web.WebView2`）
+- `src\app.ico`（可用 `tools\make-icon.ps1` 重新生成）
+
+完整可直接编译的源码包见 Releases 或仓库说明中的 `MemoryRecycler-v1.9.0-src.zip`。
+
+## 目录结构
+
+```
+src/            主程序（Program、Core、UI、Web）
+wwwroot/        前端面板（index.html、css、js）
+installer/      安装器独立工程（内嵌 payload.zip）
+tools/          图标生成等辅助脚本
+build.ps1       一键构建
+```
+
+## 已知限制
+
+- 未签名，SmartScreen 与部分杀软（360、火绒）会对“未签名 + 需管理员 + 操作其他进程”的组合告警；代码全部公开可审计。
+- 只支持 x64；依赖 .NET Framework 4.8，Win7/8 需自行安装。
+- 本地面板仅监听 `127.0.0.1:17891`（端口占用时自动向后顺延），不对外网开放。
+
+## 许可
+
+MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），本项目未复制其源码。
