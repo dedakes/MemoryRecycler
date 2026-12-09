@@ -12,7 +12,7 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 | --- | --- | --- |
 | 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/kt5FlRbeKP |
 | 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/VkNznx4jwB |
-| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | 见下方“源码”说明 |
+| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | https://aka.doubaocdn.com/s/a2gLKbxtDo |
 
 安装包 SHA256（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 校验）：
 
@@ -86,15 +86,17 @@ pwsh -File build.ps1 -Version 1.9.0
 
 ## 源码
 
-仓库内为项目说明、更新清单与发版文档；完整可编译工程（src / wwwroot / installer / tools / build.ps1 / 三个 WebView2 dll）打包在 `MemoryRecycler-v1.9.0-src.zip`。解压后可执行：
+仓库内为项目说明、更新清单与发版文档；完整可编译工程打包在 `MemoryRecycler-source-1.9.0.zip`（含 src / wwwroot / installer / tools / build.ps1 与三个 WebView2 dll）：
+
+https://aka.doubaocdn.com/s/a2gLKbxtDo
+
+想把完整源码搬进仓库，解压后在本目录执行：
 
 ```powershell
 git init && git add . && git commit -m "v1.9.0"
 git remote add origin https://github.com/dedakes/MemoryRecycler.git
 git push -u origin main --force
 ```
-
-即可把完整源码推到本仓库。
 
 ## 目录结构
 
