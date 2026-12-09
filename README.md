@@ -116,4 +116,4 @@ build.ps1       一键构建
 
 ## 许可
 
-MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），未复制其源码。
+MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），未复制其源码-特别鸣谢。
