@@ -1,8 +1,8 @@
 {
   "version": "1.9.0",
-  "url": "https://aka.doubaocdn.com/s/4UYue3hOTG",
-  "portableUrl": "https://aka.doubaocdn.com/s/DFspVyEh9B",
-  "sha256": "ba87f0e6a9f41842f20b7a9e8b084d712cf67865dc4b72775241e68646454cd6",
+  "url": "https://aka.doubaocdn.com/s/qOhImaDQ6F",
+  "portableUrl": "https://aka.doubaocdn.com/s/kK1N9uBqVi",
+  "sha256": "105797905ab7d7635e05bcb47000fbc26270354f7be2c4a40e6a793750cc0d1f",
   "size": 826368,
   "notes": "新增内置自更新：托盘与面板均可检查更新并一键升级；更新包支持 SHA256 校验。",
   "pageUrl": "https://github.com/dedakes/MemoryRecycler",

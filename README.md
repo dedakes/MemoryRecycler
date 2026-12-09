@@ -10,17 +10,17 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 | 版本 | 说明 | 链接 |
 | --- | --- | --- |
-| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/4UYue3hOTG |
-| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/DFspVyEh9B |
-| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | 见本仓库 README 底部说明 |
+| 安装版 v1.9.0 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/qOhImaDQ6F |
+| 绿色版 v1.9.0 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/kK1N9uBqVi |
+| 完整源码 v1.9.0 | src + wwwroot + installer + 构建脚本 | 见下方“源码”说明 |
 
-安装包 SHA256（与 `version.json` 中一致）：
+安装包 SHA256（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 校验）：
 
 ```
-BA87F0E6A9F41842F20B7A9E8B084D712CF67865DC4B72775241E68646454CD6
+105797905AB7D7635E05BCB47000FBC26270354F7BE2C4A40E6A793750CC0D1F
 ```
 
-> 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需要点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再弹确认框。
+> 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再弹确认框。
 
 ## 功能
 
@@ -29,15 +29,17 @@ BA87F0E6A9F41842F20B7A9E8B084D712CF67865DC4B72775241E68646454CD6
 - **自动守护**：按占用阈值 / 可用内存阈值触发，带冷却时间与前台程序、活跃 CPU、白名单等多重跳过条件。
 - **进程内存页**：按工作集排序查看进程，支持单进程精简。
 - **电竞专区（巡航）**：进入游戏会话时临时保护启动器、加速器、通话/音频程序，并把闲置后台窗口挂起，退出即全部恢复。
-- **运行日志**：全部动作可追溯，日志落盘在程序目录或 `%LocalAppData%\MemoryRecycler`。
-- **内置自更新**：启动 15 秒后静默检查一次；托盘菜单「检查更新」与面板版本号下拉里的「检查更新」可手动触发，下载后自动静默升级并重启。
+- **运行日志**：全部动作可追溯，日志落在程序目录或 `%LocalAppData%\MemoryRecycler`。
+- **内置自更新**：启动 15 秒后静默检查一次；托盘菜单“检查更新”与面板版本号下拉里的“检查更新”可手动触发，下载后自动静默升级并重启。
 
 ## 自更新协议
 
-客户端按顺序请求下面两个地址，任一成功即用：
+客户端按顺序尝试以下地址，任一成功即用（每次请求带时间戳参数，绕过 CDN 缓存）：
 
-1. `https://cdn.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
-2. `https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+1. `https://gh-proxy.com/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+2. `https://fastly.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
+3. `https://gcore.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
+4. `https://ghproxy.net/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
 
 清单格式：
 
@@ -64,12 +66,12 @@ BA87F0E6A9F41842F20B7A9E8B084D712CF67865DC4B72775241E68646454CD6
 pwsh -File build.ps1 -Version 1.9.1
 # 2. 上传 dist 里的 Setup.exe 与 portable.zip，拿到直链
 # 3. 改 version.json 的 version / url / portableUrl / sha256 / size
-# 4. 提交 version.json（jsDelivr 有分钟级缓存，必要时加 ?t= 强制刷新）
+# 4. 提交 version.json
 ```
 
 ## 从源码构建
 
-不需要 Visual Studio 或 .NET SDK，用 Windows 自带的 `csc.exe` 即可：
+不需要 Visual Studio 或 .NET SDK，用 Windows 自带的 `csc.exe`：
 
 ```powershell
 pwsh -File build.ps1 -Version 1.9.0
@@ -77,12 +79,22 @@ pwsh -File build.ps1 -Version 1.9.0
 
 产物写入 `dist\`：绿色版 zip、安装包 exe、源码 zip、`SHA256SUMS.txt`。
 
-编译前需自备以下二进制（因体积原因未入库）：
+编译前需自备以下二进制（体积原因未入库）：
 
 - `lib\webview2\` 下的 `Microsoft.Web.WebView2.Core.dll`、`Microsoft.Web.WebView2.WinForms.dll`、`WebView2Loader.dll`（来自 NuGet 包 `Microsoft.Web.WebView2`）
 - `src\app.ico`（可用 `tools\make-icon.ps1` 重新生成）
 
-完整可直接编译的源码包见 Releases 或仓库说明中的 `MemoryRecycler-v1.9.0-src.zip`。
+## 源码
+
+仓库内为项目说明、更新清单与发版文档；完整可编译工程（src / wwwroot / installer / tools / build.ps1 / 三个 WebView2 dll）打包在 `MemoryRecycler-v1.9.0-src.zip`。解压后可执行：
+
+```powershell
+git init && git add . && git commit -m "v1.9.0"
+git remote add origin https://github.com/dedakes/MemoryRecycler.git
+git push -u origin main --force
+```
+
+即可把完整源码推到本仓库。
 
 ## 目录结构
 
@@ -97,9 +109,9 @@ build.ps1       一键构建
 ## 已知限制
 
 - 未签名，SmartScreen 与部分杀软（360、火绒）会对“未签名 + 需管理员 + 操作其他进程”的组合告警；代码全部公开可审计。
-- 只支持 x64；依赖 .NET Framework 4.8，Win7/8 需自行安装。
-- 本地面板仅监听 `127.0.0.1:17891`（端口占用时自动向后顺延），不对外网开放。
+- 仅支持 x64；依赖 .NET Framework 4.8，Win7/8 需自行安装。
+- 本地面板仅监听 `127.0.0.1:17891`（端口占用自动向后顺延），不对外网开放。
 
 ## 许可
 
-MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），本项目未复制其源码。
+MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），未复制其源码。
