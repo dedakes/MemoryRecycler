@@ -6,7 +6,7 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 - 适用系统：Windows 10 / 11 x64
 - 依赖：.NET Framework 4.8（Win10 1903+ 自带）、Microsoft Edge WebView2 Runtime（缺失时自动回退系统浏览器）
 
-## 下载
+## 下载（最新版）
 
 | 版本 | 说明 | 链接 |
 | --- | --- | --- |
@@ -21,6 +21,24 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 ```
 
 > 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再确认。
+
+## 长期保留稳定版
+
+手动指定长期留档的版本，不受下方历史版本十份上限约束，作为稳定回退基点长期保存。
+
+| 版本 | 日期 | 说明 | 安装版 | 绿色版 | 源码 |
+| --- | --- | --- | --- | --- | --- |
+| v1.9.2 | 2026-12-09 | 首个完成完整发布链路验证的版本（自更新 + 多镜像清单 + SHA256 校验） | https://aka.doubaocdn.com/s/aIU8LOJtS9 | https://aka.doubaocdn.com/s/PhjxIfmNkz | https://aka.doubaocdn.com/s/GcYayvCshU |
+
+## 历史版本
+
+已发布过的版本归档，供临时回退。**最多保留 10 份，超出时自动删除最旧的一版**（长期保留版不占名额）。
+
+| 版本 | 日期 | 安装版 | 绿色版 | 源码 |
+| --- | --- | --- | --- | --- |
+| v1.9.0 | 2026-12-09 | https://aka.doubaocdn.com/s/kt5FlRbeKP | https://aka.doubaocdn.com/s/VkNznx4jwB | https://aka.doubaocdn.com/s/a2gLKbxtDo |
+
+> v1.9.1 为本地中间版本，未对外发布，不列入归档。
 
 ## 功能
 
@@ -66,7 +84,8 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 pwsh -File build.ps1 -Version 1.9.3
 # 2. 上传 dist 里的 Setup.exe 与 portable.zip，拿到直链
 # 3. 改 version.json 的 version / url / portableUrl / sha256 / size
-# 4. 提交 version.json
+# 4. 更新 README 的下载表与历史版本表（超过 10 份删最旧）
+# 5. 提交 version.json 与 README
 ```
 
 ## 从源码构建
@@ -86,9 +105,7 @@ pwsh -File build.ps1 -Version 1.9.2
 
 ## 源码
 
-仓库内为项目说明、更新清单与发版文档；完整可编译工程打包在 `MemoryRecycler-source-1.9.2.zip`（含 src / wwwroot / installer / tools / build.ps1 与三个 WebView2 dll）：
-
-https://aka.doubaocdn.com/s/GcYayvCshU
+仓库内为项目说明、更新清单与发版文档；完整可编译工程打包在上方“完整源码”链接中（含 src / wwwroot / installer / tools / build.ps1 与三个 WebView2 dll）。
 
 想把完整源码搬进仓库，解压后在本目录执行：
 
@@ -116,4 +133,4 @@ build.ps1       一键构建
 
 ## 许可
 
-MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），未复制其源码-特别鸣谢。
+MIT，详见 [LICENSE](LICENSE)。回收思路参考 [Pavise-Game](https://github.com/dulaiduwang003/Pavise-Game)（GPL-3.0），未复制其源码。
