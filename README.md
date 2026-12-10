@@ -2,7 +2,7 @@
 
 Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebView2 面板，运行期间按策略回收后台/闲置进程的工作集与待机缓存；退出即停，不装服务、不注入、不留系统级持久改动。
 
-- 当前版本：**v1.9.2**
+- 当前版本：**v1.9.3**
 - 适用系统：Windows 10 / 11 x64
 - 依赖：.NET Framework 4.8（Win10 1903+ 自带）、Microsoft Edge WebView2 Runtime（缺失时自动回退系统浏览器）
 
@@ -10,14 +10,17 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 | 版本 | 说明 | 链接 |
 | --- | --- | --- |
-| 安装版 v1.9.2 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/aIU8LOJtS9 |
-| 绿色版 v1.9.2 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/PhjxIfmNkz |
-| 完整源码 v1.9.2 | src + wwwroot + installer + 构建脚本 | https://aka.doubaocdn.com/s/GcYayvCshU |
+| 安装版 v1.9.3 | 释放到 Program Files，带开始菜单/卸载入口 | https://aka.doubaocdn.com/s/yAsyF8GU1M |
+| 绿色版 v1.9.3 | 解压即用，不写注册表安装项 | https://aka.doubaocdn.com/s/GUcV336B3p |
+| 完整源码 v1.9.3 | src + wwwroot + installer + 构建脚本 | https://aka.doubaocdn.com/s/KIez2c5GcN |
 
-安装包 SHA256（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 校验）：
+校验值（与 `version.json` 一致，可用 `certutil -hashfile 文件名 SHA256` 核对）：
 
 ```
-319AA71B0EE536B9403CC81535F2668D0E25A228134E89177687644265CB5FFB
+安装版 SHA256  018DD17484D4B8ED6429E3BFA655769C86335C95FFE2CD8CECA6799C3C0FF6C0
+安装版 大小      829952
+绿色版 SHA256  326E720B54777A1CA45304FBD2955880AD8A743D22C031D95C19E086DF6F8DFE
+绿色版 大小      427900
 ```
 
 > 安装包未做代码签名，Windows SmartScreen 可能提示“已保护你的电脑”，需点“更多信息 → 仍要运行”。程序会请求一次管理员权限（回收其他进程工作集必须），授权后运行期间不再确认。
@@ -26,9 +29,11 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 手动指定长期留档的版本，不受下方历史版本十份上限约束，作为稳定回退基点长期保存。
 
-| 版本 | 日期 | 说明 | 安装版 | 绿色版 | 源码 |
-| --- | --- | --- | --- | --- | --- |
-| v1.9.2 | 2026-12-09 | 首个完成完整发布链路验证的版本（自更新 + 多镜像清单 + SHA256 校验） | https://aka.doubaocdn.com/s/aIU8LOJtS9 | https://aka.doubaocdn.com/s/PhjxIfmNkz | https://aka.doubaocdn.com/s/GcYayvCshU |
+| 版本 | 日期 | 说明 | 安装版 | 绿色版 |
+| --- | --- | --- | --- | --- |
+| v1.9.2 | 2026-12-09 | 首个完整跑通发布链路的稳定基点（自更新 + 多镜像清单 + SHA256 校验） | https://aka.doubaocdn.com/s/aIU8LOJtS9 | https://aka.doubaocdn.com/s/PhjxIfmNkz |
+
+> v1.9.2 已归入长期保留区，不再重复列入历史版本表，也不占用十份名额。
 
 ## 历史版本
 
@@ -52,38 +57,43 @@ Windows 内存回收与后台守护工具。原生 WinForms 外壳 + 内嵌 WebV
 
 ## 自更新协议
 
-客户端按顺序尝试以下地址，任一成功即用（每次请求带时间戳参数，绕过 CDN 缓存）；若某份清单显示“已是最新”，会继续比对后续镜像，取版本号最高的结果，避免旧缓存造成漏更新：
+客户端按顺序尝试以下地址，任一成功即用（每次请求带时间戳参数，绕过 CDN 缓存；每个地址失败重试一次，单次超时 6 秒）。若某份清单显示“已是最新”，会继续比对后续镜像，取版本号最高的结果，避免旧缓存造成漏更新：
 
 1. `https://gh-proxy.com/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
 2. `https://fastly.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
 3. `https://gcore.jsdelivr.net/gh/dedakes/MemoryRecycler@main/version.json`
-4. `https://ghproxy.net/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+4. `https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+5. `https://ghproxy.net/https://raw.githubusercontent.com/dedakes/MemoryRecycler/main/version.json`
+
+全部地址都不可达时，客户端会退回上次成功获取并保存在本地的清单，仍能在界面里提示有新版本并给出下载地址。
 
 清单格式：
 
 ```json
 {
-  "version": "1.9.2",
+  "version": "1.9.3",
   "url": "安装包直链",
   "portableUrl": "绿色版 zip 直链",
-  "sha256": "安装包 SHA256（有则强校验，不匹配直接丢弃）",
-  "size": 827392,
+  "sha256": "安装包 SHA256（强校验）",
+  "size": 829952,
+  "portableSha256": "绿色版 zip SHA256（强校验）",
+  "portableSize": 427900,
   "notes": "更新说明，显示在确认框里",
   "pageUrl": "下载页",
-  "publishedAt": "2026-12-09",
+  "publishedAt": "2026-12-10",
   "mandatory": false
 }
 ```
 
-升级策略：已安装版（注册表 `InstallLocation` 与本程序目录一致）调用安装包 `/S` 静默覆盖安装；绿色版下载 zip、解压到临时目录，由批处理脚本等待进程退出后就地覆盖文件并重新启动。
+下载完成后先核对大小再核对 SHA256，任一项不符即删除文件并重试一次。升级策略：已安装版（注册表 `InstallLocation` 与本程序目录一致）调用安装包 `/S` 静默覆盖安装，**沿用原安装目录**，不会另装一份；绿色版下载 zip、解压到独立临时目录，由批处理脚本等待进程退出后就地覆盖文件并重新启动。
 
 ## 发布新版本
 
 ```powershell
 # 1. 改版本号：src\Core\Models.cs、src\AssemblyInfo.cs、MemoryRecycler.csproj、build.ps1 默认值
-pwsh -File build.ps1 -Version 1.9.3
+pwsh -File build.ps1 -Version 1.9.4
 # 2. 上传 dist 里的 Setup.exe 与 portable.zip，拿到直链
-# 3. 改 version.json 的 version / url / portableUrl / sha256 / size
+# 3. 改 version.json：version / url / portableUrl / sha256 / size / portableSha256 / portableSize
 # 4. 更新 README 的下载表与历史版本表（超过 10 份删最旧）
 # 5. 提交 version.json 与 README
 ```
@@ -93,7 +103,7 @@ pwsh -File build.ps1 -Version 1.9.3
 不需要 Visual Studio 或 .NET SDK，用 Windows 自带的 `csc.exe`：
 
 ```powershell
-pwsh -File build.ps1 -Version 1.9.2
+pwsh -File build.ps1 -Version 1.9.3
 ```
 
 产物写入 `dist\`：绿色版 zip、安装包 exe、源码 zip、`SHA256SUMS.txt`。
@@ -110,7 +120,7 @@ pwsh -File build.ps1 -Version 1.9.2
 想把完整源码搬进仓库，解压后在本目录执行：
 
 ```powershell
-git init && git add . && git commit -m "v1.9.2"
+git init && git add . && git commit -m "v1.9.3"
 git remote add origin https://github.com/dedakes/MemoryRecycler.git
 git push -u origin main --force
 ```

@@ -1,11 +1,13 @@
 {
-  "version": "1.9.2",
-  "url": "https://aka.doubaocdn.com/s/aIU8LOJtS9",
-  "portableUrl": "https://aka.doubaocdn.com/s/PhjxIfmNkz",
-  "sha256": "319aa71b0ee536b9403cc81535f2668d0e25a228134e89177687644265cb5ffb",
-  "size": 827392,
-  "notes": "1.9.1 新增：顶栏副标题提供 Github 直链，参考与致谢改为可折叠菜单。1.9.2 修复：参考与致谢下拉在窗口右侧被裁切。",
+  "version": "1.9.3",
+  "url": "https://aka.doubaocdn.com/s/yAsyF8GU1M",
+  "portableUrl": "https://aka.doubaocdn.com/s/GUcV336B3p",
+  "sha256": "018dd17484d4b8ed6429e3bfa655769c86335c95ffe2cd8ceca6799c3c0ff6c0",
+  "size": 829952,
+  "portableSha256": "326e720b54777a1ca45304fbd2955880ad8a743d22c031d95c19e086df6f8dfe",
+  "portableSize": 427900,
+  "notes": "修复自更新：静默升级沿用原安装目录，绿色版包增加 SHA256 校验，强制更新标记生效，清单增加直连线路与离线缓存。",
   "pageUrl": "https://github.com/dedakes/MemoryRecycler",
-  "publishedAt": "2026-12-09",
+  "publishedAt": "2026-12-10",
   "mandatory": false
 }
